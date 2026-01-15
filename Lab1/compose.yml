@@ -1,0 +1,21 @@
+﻿name: 'my_postgresql'
+
+
+services:
+  postgres:
+    container_name: container-psql
+    image: postgres:15.10
+    hostname: localhost
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: database4me
+      POSTGRES_DB: user
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+
+volumes:
+  postgres-data:
